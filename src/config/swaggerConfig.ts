@@ -4,17 +4,23 @@ const options = {
   definition: {
     openapi: "3.0.0",
     info: {
-      title: "My API",
-      version: "1.0.0",
-      description: "API documentation for my Express app",
+      title: "Weather API",
+      version: "0.5.0",
+      description: "API documentation for Weather Express app backend",
     },
     servers: [
       {
-        url: "http://localhost:5000",
+        url: "http://localhost:3000",
+      },
+    ],
+    tags: [
+      {
+        name: "Weather",
+        description: "Weather forecast endpoints",
       },
     ],
   },
-  apis: ["./src/*.ts"],
+  apis: ["./src/**/*.ts"],
 };
 
 export const swaggerSpec = swaggerJSDoc(options);

@@ -6,6 +6,7 @@ import express from "express";
 import helmet from "helmet";
 import morgan from "morgan";
 import swaggerUi from "swagger-ui-express";
+import weatherRoutes from "./api/weather/weather.route";
 import { swaggerSpec } from "./config/swaggerConfig";
 
 const app = express();
@@ -19,5 +20,6 @@ app.use(helmet());
 app.use(compression());
 app.use(morgan("dev"));
 app.use("/api-docs", swaggerUi.serve, swaggerUi.setup(swaggerSpec));
+app.use("/api/weather", weatherRoutes);
 
 export { app };
