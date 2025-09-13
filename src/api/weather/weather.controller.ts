@@ -1,3 +1,4 @@
+import { API_GEO_LANGUAGE } from "@/config";
 import { NextFunction, Request, Response } from "express";
 import { WeatherService } from "./weather.service";
 
@@ -13,11 +14,14 @@ export class WeatherController {
       const lat = 56.8498;
       const lon = 53.2045;
 
-      const data = await weatherService.getWeather({
-        latitude: lat,
-        longitude: lon,
-        timezone: "Europe/Samara",
-      });
+      const data = await weatherService.getWeather(
+        {
+          latitude: lat,
+          longitude: lon,
+          timezone: "Europe/Samara",
+        },
+        "Izhevsk",
+      );
       res.json(data);
     } catch (err) {
       next(err);
@@ -33,7 +37,7 @@ export class WeatherController {
     next: NextFunction,
   ) {
     try {
-      const { city } = req.query;
+      const { city, lang } = req.query;
 
       if (!city || typeof city !== "string") {
         return res.status(400).json({
@@ -42,18 +46,23 @@ export class WeatherController {
         });
       }
 
-      const cityData = await weatherService.getCityByName(city);
+      const language = typeof lang === "string" ? lang : API_GEO_LANGUAGE;
+
+      const cityData = await weatherService.getCityByName(city, language);
 
       if (!cityData.success) {
         return res.status(500).json(cityData);
       }
 
       const { latitude, longitude, timezone } = cityData.cityGeo!;
-      const weather = await weatherService.getWeather({
-        latitude,
-        longitude,
-        timezone,
-      });
+      const weather = await weatherService.getWeather(
+        {
+          latitude,
+          longitude,
+          timezone,
+        },
+        city,
+      );
 
       res.json({
         success: true,

@@ -97,3 +97,50 @@ project-root/
 
 
 ```
+
+## Миграции базы данных
+
+Все миграции хранятся в `src/migrations`.
+
+### Создание новой миграции
+
+```bash
+docker-compose run --rm \
+  -e DB_HOST=db \
+  -e DB_USER=postgres \
+  -e DB_PASS=postgres \
+  -e DB_NAME=weather \
+  app \
+  yarn typeorm migration:generate src/migrations/НазваниеМиграции -d src/config/database.ts
+```
+
+### Применение новой миграции
+
+```bash
+docker-compose run --rm \
+  -e DB_HOST=db \
+  -e DB_USER=postgres \
+  -e DB_PASS=postgres \
+  -e DB_NAME=weather \
+  app \
+  yarn typeorm migration:run -d src/config/database.ts
+```
+
+### Откат последней миграции
+
+```bash
+docker-compose run --rm \
+  -e DB_HOST=db \
+  -e DB_USER=postgres \
+  -e DB_PASS=postgres \
+  -e DB_NAME=weather \
+  app \
+  yarn typeorm migration:revert -d src/config/database.ts
+```
+
+### ⚠️ В DataSource обязательно указываем путь к миграциям:
+
+```bash
+migrations: ["src/migrations/*.ts"], // dev
+// migrations: ["dist/migrations/*.js"], // prod
+```

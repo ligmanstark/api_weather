@@ -38,6 +38,12 @@ router.get("/test", (req, res, next) =>
  *           type: string
  *         required: true
  *         description: Name of the city (e.g. "Izhevsk")
+ *       - in: query
+ *         name: lang
+ *         schema:
+ *           type: string
+ *         required: false
+ *         description: Lang of the city (e.g. "ru" or "en"). Default is "en"
  *     responses:
  *       200:
  *         description: Weather data successfully retrieved
