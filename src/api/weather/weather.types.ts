@@ -59,6 +59,13 @@ type RawWeatherData = {
   hourly_units: HourlyUnits;
 };
 
+export type HourlyWeather = {
+  time: string[];
+  temperature_2m?: number[];
+  precipitation?: number[];
+  wind_speed_10m?: number[];
+};
+
 export type ResponseError = {
   code: number;
   message: string;
@@ -68,4 +75,6 @@ export type WeatherResponse = {
   success: boolean;
   weatherData?: RawWeatherData;
   error?: ResponseError;
+  hourly?: HourlyWeather; // 👈 добавляем
+  daily?: any; // можно типизировать по API
 };

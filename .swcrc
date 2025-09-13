@@ -4,7 +4,7 @@
     "parser": {
       "syntax": "typescript",
       "tsx": false,
-      "decorators": false,
+      "decorators": true,
       "dynamicImport": true
     },
     "target": "es2016",
@@ -14,8 +14,8 @@
       "mangle": true
     },
     "transform": {
-      "legacyDecorator": false,
-      "decoratorMetadata": false
+      "legacyDecorator": true,
+      "decoratorMetadata": true
     },
     // type alias
     "baseUrl": "./src",
