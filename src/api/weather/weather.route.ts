@@ -13,7 +13,7 @@ const weatherController = new WeatherController();
 
 /**
  * @swagger
- * /api/weather/test:
+ * /api/weather/test/:
  *   get:
  *     summary: Get weather forecast for Izhevsk (default city)
  *     tags: [Weather]
@@ -21,13 +21,13 @@ const weatherController = new WeatherController();
  *       200:
  *         description: Weather data successfully retrieved
  */
-router.get("/test", (req, res, next) =>
+router.get("/test/", (req, res, next) =>
   weatherController.getWeather(req, res, next),
 );
 
 /**
  * @swagger
- * /api/weather:
+ * /api/weather/:
  *   get:
  *     summary: Get weather forecast by city name
  *     tags: [Weather]

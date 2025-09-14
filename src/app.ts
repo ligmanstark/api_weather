@@ -6,16 +6,6 @@ import {
 import type { Request, Response } from "express";
 import { app } from "./server";
 
-/**
- * @swagger
- * /users:
- *   get:
- *     summary: Get all users
- *     description: Retrieve a list of users
- *     responses:
- *       200:
- *         description: Successfully retrieved list
- */
 app.get("/", (req: Request, res: Response) => {
   res.status(200).json({ data: `Hello, world! - ${PORT}` });
 });

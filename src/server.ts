@@ -20,12 +20,12 @@ app.use(helmet());
 app.use(compression());
 app.use(morgan("dev"));
 
-app.use("/api-docs", swaggerUi.serve, swaggerUi.setup(swaggerSpec));
+app.use("/api-docs/", swaggerUi.serve, swaggerUi.setup(swaggerSpec));
 app.get("/api-docs.json", (_, res) => {
   res.setHeader("Content-Type", "application/json");
   res.send(swaggerSpec);
 });
 
-app.use("/api/weather", weatherRoutes);
+app.use("/api/weather/", weatherRoutes);
 
 export { app };

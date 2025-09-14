@@ -110,7 +110,7 @@ docker-compose run --rm \
   -e DB_USER=postgres \
   -e DB_PASS=postgres \
   -e DB_NAME=weather \
-  app \
+  api.weather \
   yarn typeorm migration:generate src/migrations/НазваниеМиграции -d src/config/database.ts
 ```
 
@@ -122,7 +122,7 @@ docker-compose run --rm \
   -e DB_USER=postgres \
   -e DB_PASS=postgres \
   -e DB_NAME=weather \
-  app \
+  api.weather \
   yarn typeorm migration:run -d src/config/database.ts
 ```
 
@@ -134,7 +134,7 @@ docker-compose run --rm \
   -e DB_USER=postgres \
   -e DB_PASS=postgres \
   -e DB_NAME=weather \
-  app \
+  api.weather \
   yarn typeorm migration:revert -d src/config/database.ts
 ```
 

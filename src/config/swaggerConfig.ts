@@ -10,7 +10,10 @@ const options = {
     },
     servers: [
       {
-        url: "http://localhost:3000",
+        url: "https://api.weather.miduway.space",
+      },
+      {
+        url: "http://localhost:3001",
       },
     ],
     tags: [

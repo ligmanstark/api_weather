@@ -176,5 +176,6 @@ bun.*
 # Finder (MacOS) folder config
 .DS_Store
 .history
-
+Dockerfile
+docker-compose.yml
 

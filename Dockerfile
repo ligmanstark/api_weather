@@ -1,25 +1,21 @@
-# Dockerfile
-
-# Use an official Node.js runtime as a parent image
 FROM node:20-alpine
 
-# Set the working directory inside the container
 WORKDIR /usr/src/app
 
-# Copy the package.json and package-lock.json files
-COPY package*.json ./
+# Копируем package.json и yarn.lock
+COPY package.json yarn.lock ./
+RUN yarn install --frozen-lockfile
 
-# Install the project dependencies
-RUN npm install
-
-# Copy the rest of the project files
+# Копируем исходный код
 COPY . .
 
-# Build the TypeScript code
-RUN npm run build
+# Собираем TypeScript
+RUN yarn build
 
-# Expose the port the app runs on
-EXPOSE 3000
+# Создаем пользователя node для безопасности
+RUN chown -R node:node /usr/src/app
+USER node
 
-# Start the app
-CMD ["npm", "start"]
+EXPOSE 3001
+
+CMD ["yarn", "start"]
