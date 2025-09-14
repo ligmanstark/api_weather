@@ -1,6 +1,6 @@
 {
   "$schema": "https://json.schemastore.org/package",
-  "name": "express-ts-starter",
+  "name": "weather_backend",
   "description": "An Express boilerplate backend",
   "author": "Md Kawsar Islam Yeasin",
   "repository": "yeasin2002/express-ts-starter",
